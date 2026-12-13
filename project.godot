@@ -11,13 +11,24 @@ config_version=5
 [application]
 
 config/name="celeste donutside"
+run/main_scene="uid://c0ipykcd7t2ce"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+Global="*uid://nrjtljhoapia"
+
 [display]
 
+window/size/viewport_width=1750
+window/size/viewport_height=1000
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://.godot/scenetime/plugin.cfg", "res://addons/godot_super-wakatime/plugin.cfg")
 
 [gui]
 
