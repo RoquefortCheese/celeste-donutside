@@ -1,7 +1,10 @@
 shader_type spatial;
+
 const float nzoom = 2.;
 const float ndiffusion = 0.875;
 const int noctaves = 16;
+
+varying vec3 fragpoint;
 
 float random(vec4 point) {
 	return fract(sin(dot(point, vec4(19.82, 32.09, 41.51, 24.65))) * 96185.49);
@@ -34,8 +37,13 @@ float noise(vec3 point, int seed, float zoom, float diffusion, int octaves) {
 	return total / maxtot;
 }
 
+void vertex() {
+	fragpoint = VERTEX;
+}
+
 void fragment() {
-	vec3 point = (INV_VIEW_MATRIX * vec4(VERTEX, 1.)).xyz;
+	// vec3 point = (INV_VIEW_MATRIX * vec4(VERTEX, 1.)).xyz;
+	vec3 point = fragpoint;
 	ALBEDO.r = noise(point, 0, nzoom, ndiffusion, noctaves);
 	ALBEDO.g = noise(point, 1, nzoom, ndiffusion, noctaves);
 	ALBEDO.b = 1.;

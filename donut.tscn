@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://bm4spr8r44o5i"]
 
+[ext_resource type="Script" uid="uid://q7a6q54ms3kb" path="res://donut.gd" id="1_oxsal"]
 [ext_resource type="ArrayMesh" uid="uid://broq51uli6qhs" path="res://donut.glb" id="1_s46xv"]
 
 [node name="Donut" type="Node3D" unique_id=596884735]
+script = ExtResource("1_oxsal")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=475807639]
 mesh = ExtResource("1_s46xv")
