@@ -21,7 +21,7 @@ float noise(vec3 point, int seed, float zoom, float diffusion, int octaves) {
 				for (int dz = 0; dz < 2; dz++) {
 					vec3 newpoint = cornpoint + vec3(float(dx), float(dy), float(dz));
 					vec3 disp = abs(newpoint - sampoint);
-					float antidist = 1. - max(disp.x, max(disp.y, disp.z));
+					float antidist = pow(1. - max(disp.x, max(disp.y, disp.z)), 4.);
 					avg += random(vec4(newpoint, fourseed)) * antidist;
 					maxsum += antidist;
 				}
@@ -30,7 +30,6 @@ float noise(vec3 point, int seed, float zoom, float diffusion, int octaves) {
 		float scaling = pow(diffusion, float(octave));
 		total += avg / maxsum * scaling;
 		maxtot += scaling;
-		point += 0.5 + pow(float(octaves), -1.);
 	}
 	return total / maxtot;
 }
