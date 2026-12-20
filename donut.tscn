@@ -7,4 +7,5 @@
 script = ExtResource("1_oxsal")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=475807639]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0)
 mesh = ExtResource("1_s46xv")

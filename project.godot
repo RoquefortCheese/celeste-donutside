@@ -15,10 +15,6 @@ run/main_scene="uid://c0ipykcd7t2ce"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 
-[autoload]
-
-Global="*uid://nrjtljhoapia"
-
 [display]
 
 window/size/viewport_width=1750

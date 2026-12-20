@@ -1,7 +1,7 @@
 extends Node3D
 class_name Donut
 
-const spinspeed = 0.125
+const spinspeed = 0.08
 
 var alldelta: float
 

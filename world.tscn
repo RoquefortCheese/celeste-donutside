@@ -1,13 +1,11 @@
 [gd_scene format=3 uid="uid://nrjtljhoapia"]
 
-[ext_resource type="PackedScene" uid="uid://bm4spr8r44o5i" path="res://donut.tscn" id="1_6q3x5"]
-
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ib5vw"]
 sky_top_color = Color(0, 0.2509804, 1, 1)
-sky_horizon_color = Color(0.7529412, 0.8784314, 1, 1)
-sky_curve = 0.25
+sky_horizon_color = Color(0.5019608, 0.7529412, 1, 1)
+sky_curve = 0.5
 ground_bottom_color = Color(0, 0.2509804, 1, 1)
-ground_horizon_color = Color(0.7529412, 0.8784314, 1, 1)
+ground_horizon_color = Color(0.5019608, 0.7529412, 1, 1)
 ground_curve = 0.25
 
 [sub_resource type="Sky" id="Sky_oxsal"]
@@ -19,10 +17,9 @@ sky = SubResource("Sky_oxsal")
 ambient_light_source = 2
 ambient_light_color = Color(1, 1, 1, 1)
 ambient_light_sky_contribution = 0.0
+adjustment_enabled = true
 
-[node name="Global" type="Node" unique_id=1018214047]
-
-[node name="Donut" parent="." unique_id=596884735 instance=ExtResource("1_6q3x5")]
+[node name="World" type="Node" unique_id=1018214047]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1088570007]
 environment = SubResource("Environment_6q3x5")
