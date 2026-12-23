@@ -1,11 +1,14 @@
 [gd_scene format=3 uid="uid://nrjtljhoapia"]
 
+[ext_resource type="PackedScene" uid="uid://bujiugjwmk3f5" path="res://chamber.tscn" id="1_f3sb7"]
+[ext_resource type="Script" uid="uid://dkve7luh3denf" path="res://world.gd" id="1_fj7yv"]
+
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ib5vw"]
-sky_top_color = Color(0, 0.2509804, 1, 1)
-sky_horizon_color = Color(0.5019608, 0.7529412, 1, 1)
+sky_top_color = Color(0, 0, 1, 1)
+sky_horizon_color = Color(0, 1, 1, 1)
 sky_curve = 0.5
-ground_bottom_color = Color(0, 0.2509804, 1, 1)
-ground_horizon_color = Color(0.5019608, 0.7529412, 1, 1)
+ground_bottom_color = Color(0, 0, 1, 1)
+ground_horizon_color = Color(0, 1, 1, 1)
 ground_curve = 0.25
 
 [sub_resource type="Sky" id="Sky_oxsal"]
@@ -20,6 +23,7 @@ ambient_light_sky_contribution = 0.0
 adjustment_enabled = true
 
 [node name="World" type="Node" unique_id=1018214047]
+script = ExtResource("1_fj7yv")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1088570007]
 environment = SubResource("Environment_6q3x5")
@@ -33,3 +37,5 @@ sky_mode = 1
 [node name="SunTwo" type="DirectionalLight3D" parent="Suns" unique_id=2023632665]
 transform = Transform3D(-0.8660254, 0.24999997, -0.43301263, 0, 0.8660253, 0.49999997, 0.49999997, 0.43301266, -0.74999994, 0, 0, 0)
 sky_mode = 1
+
+[node name="Chamber" parent="." unique_id=1058131925 instance=ExtResource("1_f3sb7")]

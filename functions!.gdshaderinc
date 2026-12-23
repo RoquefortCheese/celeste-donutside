@@ -48,3 +48,46 @@ float noise(vec2 point, int seed, float zoom, float diffusion, int octaves) {
 float noise(float point, int seed, float zoom, float diffusion, int octaves) {
 	return noise(vec2(point, 0), seed, zoom, diffusion, octaves);
 }
+
+float signpow(float point, float power) {
+	return pow(abs(point), power) * sign(point);
+}
+
+vec2 signpow(vec2 point, float power) {
+	return vec2(signpow(point.x, power), signpow(point.y, power));
+}
+
+float abspow(float point, float power) {
+	return pow(abs(point), power);
+}
+
+vec3 saturate(vec3 color) {
+	if (color.r == color.g && color.r == color.b) {
+		return vec3(1);
+	}
+	float mi = min(color.r, min(color.g, color.b));
+	float ma = max(color.r, max(color.g, color.b));
+	return (color - mi) / (ma - mi);
+}
+
+float brightness(vec3 color) {
+	return length(color) / sqrt(3);
+}
+
+float saturation(vec3 color) {
+	for (int i = 0; i < 2; i++) {  // bubblesorting a vector yippee
+		for (int ch = 0; ch < 2; ch++) {
+			float first = color[ch];
+			float second = color[ch + 1];
+			if (first > second) {
+				color[ch] = second;
+				color[ch + 1] = first;
+			}
+		}
+	}
+	return (color[2] - color[0]) - min(abs(color[1] - color[2]), abs(color[1] - color[0]));
+}
+
+float brightsat(vec3 color) {
+	return brightness(color) * 2. + saturation(color);
+}

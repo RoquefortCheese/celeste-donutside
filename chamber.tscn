@@ -1,3 +1,37 @@
 [gd_scene format=3 uid="uid://bujiugjwmk3f5"]
 
+[ext_resource type="Script" uid="uid://bh5o22aanjt2j" path="res://chamber.gd" id="1_c2m2e"]
+[ext_resource type="Shader" uid="uid://5rxnk6dttp4r" path="res://vhs.gdshader" id="2_2nx3e"]
+[ext_resource type="Shader" uid="uid://dppf0wlr1rygf" path="res://placeholder.gdshader" id="2_ngk1o"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fj7yv"]
+render_priority = 0
+shader = ExtResource("2_ngk1o")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_c2m2e"]
+frequency = 0.005
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_2nx3e"]
+frequency = 0.005
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_c2m2e"]
+shader = ExtResource("2_2nx3e")
+shader_parameter/seed = 0
+
 [node name="Chamber" type="Node3D" unique_id=1058131925]
+script = ExtResource("1_c2m2e")
+placemat = SubResource("ShaderMaterial_fj7yv")
+noises = Dictionary[int, FastNoiseLite]({
+0: SubResource("FastNoiseLite_c2m2e"),
+1: SubResource("FastNoiseLite_2nx3e")
+})
+
+[node name="Terrain" type="MeshInstance3D" parent="." unique_id=1850409211]
+
+[node name="VHSRect" type="ColorRect" parent="." unique_id=1821436822]
+material = SubResource("ShaderMaterial_c2m2e")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
