@@ -8,12 +8,6 @@
 render_priority = 0
 shader = ExtResource("2_ngk1o")
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_c2m2e"]
-frequency = 0.005
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_2nx3e"]
-frequency = 0.005
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_c2m2e"]
 shader = ExtResource("2_2nx3e")
 shader_parameter/warpon = true
@@ -30,10 +24,6 @@ shader_parameter/seed = 0
 [node name="Chamber" type="Node3D" unique_id=1058131925]
 script = ExtResource("1_c2m2e")
 placemat = SubResource("ShaderMaterial_fj7yv")
-noises = Dictionary[int, FastNoiseLite]({
-0: SubResource("FastNoiseLite_c2m2e"),
-1: SubResource("FastNoiseLite_2nx3e")
-})
 
 [node name="Terrain" type="MeshInstance3D" parent="." unique_id=1850409211]
 

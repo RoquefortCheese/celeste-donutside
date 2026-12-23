@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://jpowr8dp6t6r"
+path="res://.godot/imported/neumann.glsl-383291f0e7d680318c2f5dfe7a06f713.res"
+
+[deps]
+
+source_file="res://neumann.glsl"
+dest_files=["res://.godot/imported/neumann.glsl-383291f0e7d680318c2f5dfe7a06f713.res"]
+
+[params]
+
