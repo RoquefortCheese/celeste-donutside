@@ -16,6 +16,15 @@ frequency = 0.005
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_c2m2e"]
 shader = ExtResource("2_2nx3e")
+shader_parameter/warpon = true
+shader_parameter/fadeon = true
+shader_parameter/zoomon = true
+shader_parameter/pixelon = true
+shader_parameter/lineson = true
+shader_parameter/wobbleon = true
+shader_parameter/chromaon = true
+shader_parameter/bluron = true
+shader_parameter/saturon = true
 shader_parameter/seed = 0
 
 [node name="Chamber" type="Node3D" unique_id=1058131925]
